@@ -1,0 +1,71 @@
+<html>
+ <head>
+    <script type="text/javascript">
+        var sample_h=255; //見本の色の色相の変数
+        var sample_s=100+"%";//見本の色の彩度の変数
+        var sample_l=0+"%";//見本の色の明度
+
+    function generatecolor(){//色をランダム生成
+        sample_h=Math.floor (Math.random ( ) * 255);//ランダムな値を生成、色相は0から255、そのほか2つは0から100までを指定
+        sample_s=Math.floor (Math.random ( ) * 101)+"%";
+        sample_l=Math.floor (Math.random ( ) * 60)+20+"%";//上下に振れて白黒に偏り、色相の判定ができなくならないように調整
+        document.getElementById("color_sample").style.color="hsl("+sample_h+","+sample_s+","+sample_l+")";//色を変更
+        document.getElementById("correct").innerText="正解:色相?　彩度?　明度?";//正解を隠す
+    }
+
+    function changecolor(){//色をスクロールバーの値に変更
+        var h=document.getElementById("scroll_h").value;//値を取得
+        var s=document.getElementById("scroll_s").value+"%";
+        var l=document.getElementById("scroll_l").value+"%";
+        document.getElementById("color_now").style.color="hsl("+h+","+s+","+l+")";//変更
+    }
+
+    function updatecolor(name){//スクロールバーが動いたときに数字も変化
+        
+        if(name=="scroll_h"){//スクロールバーの名前で判定し、formの値をスクロールバーの値に変更
+           document.colorbar.hsl_h_value.value=document.getElementById("scroll_h").value;
+        }else if(name=="scroll_s"){
+            document.colorbar.hsl_s_value.value=document.getElementById("scroll_s").value;
+        }else if(name=="scroll_l"){
+            document.colorbar.hsl_l_value.value=document.getElementById("scroll_l").value;
+        }
+        changecolor();//formの値を変更後、色を変更
+    }
+
+    function changescroll(name){//数字が変わったときにスクロールバーも変化
+        if(name=="hsl_h_value"){//名前をで判定し、スクロールバーの値をformの数字に変更
+            document.getElementById("scroll_h").value=document.getElementById("hsl_h_value").value
+        }else if(name=="hsl_s_value"){
+            document.getElementById("scroll_s").value=document.getElementById("hsl_s_value").value
+        }else if(name=="hsl_l_value"){
+            document.getElementById("scroll_l").value=document.getElementById("hsl_l_value").value
+        }
+        changecolor();//色を更新
+    }
+
+    function showcolorvalue(){//正解を表示する。
+        document.getElementById("correct").innerText="正解:色相"+sample_h+"　彩度"+sample_s+"　明度"+sample_l;
+    }
+
+    </script>
+ </head>
+ <body>
+    <h1>色彩感覚強化サイト</h1><!-- タイトル -->
+    <div id="color_sample" style="font-size: 150px; color:hsl(255, 100%, 0%);">■</div><!-- 見本のいろ -->
+    <button onclick="generatecolor()"  style = "position:absolute;left:200;top:200;">色を生成<button><!-- 押されると見本の色をランダム生成するボタン -->
+    <form name="select_color" style=" background-color: white;">
+    <div id="color_now" style="font-size: 150px; color:hsl(127, 50%, 50%);">■</div><!-- 今調節している色 -->
+    </form>
+    
+    <form name="colorbar"  style=" background-color:white;"><!-- 色を調節する用の -->
+        <input type="range" id="scroll_h" min="0" max="255" step="1" onchange="updatecolor('scroll_h')"><br><!-- 色相のスクロールバー -->
+        色相:<input type="text" id="hsl_h_value" value="227" size="3px"onchange="changescroll('hsl_h_value')"><br><!-- 色相の直接入力枠 -->
+        <input type="range" id="scroll_s" min="0" max="100" step="1" onchange="updatecolor('scroll_s')"><br><!-- 以下彩度、明度で同様 -->
+        彩度:<input type="text" id="hsl_s_value" value="50" size="3px"onchange="changescroll('hsl_s_value')"><br>
+        <input type="range" id="scroll_l" min="0" max="100" step="1" onchange="updatecolor('scroll_l')"><br>
+        明度:<input type="text" id="hsl_l_value" value="50" size="3px"onchange="changescroll('hsl_l_value')"><br>
+    </form>
+    <button onclick="showcolorvalue()">決定</button><!-- 調節後に押すボタン。見本の色情報が出力される -->
+    <div id="correct">正解:色相？　彩度？　明度？</div><!-- 見本の色情報のテキスト -->
+ </body>
+</html>
